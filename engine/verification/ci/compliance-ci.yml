@@ -1,0 +1,59 @@
+# Compliance Engine — Layer 3 CI gate (GitHub Actions example)
+# Drop into .github/workflows/ in the target project.
+# Blocks merge when any [MUST]/[CHECK] rule fails.
+
+name: compliance-gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Layer-3 static checks (banned crypto, client secrets, RLS, PII-in-logs, inventory)
+      - name: Compliance static checks
+        run: |
+          python3 engine/verification/checks/run_checks.py --target . --pack ksa
+
+      # Secret scanning — R-06-1 / R-17-1
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+
+      # Dependency scanning — R-15-2 / R-17-1
+      - name: Snyk dependency scan
+        uses: snyk/actions/node@master
+        continue-on-error: false
+        env:
+          SNYK_TOKEN: $ secrets.SNYK_TOKEN 
+
+      # SAST — R-17-1
+      - name: Semgrep SAST
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/owasp-top-ten
+
+      # Policy-as-code — evaluates project manifest against pack controls
+      - name: OPA policy check
+        run: |
+          curl -L -o opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64_static
+          chmod +x opa
+          if [ -f project/compliance.json ]; then
+            ./opa eval -d engine/verification/policies/compliance.rego \
+              -i project/compliance.json 'data.compliance.deny' --format pretty
+            DENY=$(./opa eval -d engine/verification/policies/compliance.rego \
+              -i project/compliance.json 'count(data.compliance.deny)' --format raw)
+            test "$DENY" = "0" || (echo "OPA policy violations found" && exit 1)
+          else
+            echo "No project/compliance.json manifest — skipping OPA (add one via Layer-4 template)."
+          fi
+
+      # AI code review (second reviewer) — R-17-2 (configured in CodeRabbit dashboard, not here)

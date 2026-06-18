@@ -1,0 +1,25 @@
+# UCC-18 Processor Register — SANITIZED EXAMPLE (PDPL Art.8)
+
+supabase:
+  purpose: "Auth, Postgres database, file storage"
+  data_shared: "all application data (encrypted at rest)"
+  region: "<set your project region>"
+  cross_border: false                 # set true if region outside KSA
+  transfer_basis: ""
+  role: "processor + sub-processor (CSP)"   # CCC-2:2024 CSP side
+
+gemini:
+  purpose: "OCR text extraction / structuring"
+  data_shared: "document text (minimized; redact PII where possible)"
+  region: "<verify model region>"
+  cross_border: true                  # treat as cross-border unless in-region
+  transfer_basis: "PDPL Art.29 + Transfer Regulation (document & minimize)"
+  role: "processor (AI)"
+
+object_storage:
+  purpose: "Storage of uploaded source documents"
+  data_shared: "uploaded files (encrypted, deleted post-retention)"
+  region: "<set bucket region>"
+  cross_border: false
+  transfer_basis: ""
+  role: "processor"

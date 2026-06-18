@@ -1,0 +1,18 @@
+{
+  "pack": "ksa",
+  "crypto_level": "advanced",
+  "tables": [
+    {"name": "ocr_jobs",       "pii": true,  "rls": true, "classification": "confidential", "lawful_basis": "contract",         "retention_days": 365},
+    {"name": "ocr_pages",      "pii": true,  "rls": true, "classification": "confidential", "lawful_basis": "contract",         "retention_days": 365},
+    {"name": "ledger_entries", "pii": true,  "rls": true, "classification": "confidential", "lawful_basis": "contract",         "retention_days": 3650},
+    {"name": "vouchers",       "pii": false, "rls": true, "classification": "confidential", "lawful_basis": "contract",         "retention_days": 730},
+    {"name": "audit_log",      "pii": false, "rls": true, "classification": "confidential", "lawful_basis": "legal_obligation", "retention_days": 400}
+  ],
+  "data_subject_rights": ["access", "correction", "deletion", "withdraw_consent"],
+  "breach_notification": {"authority": "SDAIA", "hours": 72},
+  "vendors": [
+    {"name": "supabase", "region": "set-region", "data_shared": "app data",   "cross_border": false, "transfer_basis": ""},
+    {"name": "gemini",   "region": "verify",     "data_shared": "ocr_text",   "cross_border": true,  "transfer_basis": "PDPL Art.29 + Transfer Regulation"}
+  ],
+  "logs": {"retention_months": 13, "pii_in_logs": false}
+}

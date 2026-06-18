@@ -1,0 +1,37 @@
+# UCC-01 Data Inventory — SANITIZED EXAMPLE (no real data)
+# table -> classification (DCC-1:2022) | lawful_basis (PDPL Art.5) | retention (PDPL Art.18)
+
+ocr_jobs:
+  classification: confidential
+  lawful_basis: contract
+  contains_pii: true
+  retention_days: 365
+  cross_border: false
+
+ocr_pages:
+  classification: confidential        # extracted document content
+  lawful_basis: contract
+  contains_pii: true
+  retention_days: 365
+  cross_border: true                  # text sent to Gemini for extraction
+
+ledger_entries:
+  classification: confidential        # financial data
+  lawful_basis: contract
+  contains_pii: true
+  retention_days: 3650                # accounting record-keeping
+  cross_border: false
+
+vouchers:
+  classification: confidential
+  lawful_basis: contract
+  contains_pii: false                 # code stored as hash only (code_hash)
+  retention_days: 730
+  cross_border: false
+
+audit_log:
+  classification: confidential
+  lawful_basis: legal_obligation      # security/audit (ECC-2:2024 2-12)
+  contains_pii: false                 # IDs + event types only, no PII
+  retention_days: 400                 # >= 12 months
+  cross_border: false
