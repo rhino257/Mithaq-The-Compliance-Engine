@@ -1,4 +1,6 @@
-# Compliance Engine (working title)
+# Mithaq — The Compliance Engine
+
+> *Mithaq (ميثاق) — “covenant”: a promise that software keeps the law from its first line.*
 
 > An **AI-native, open-source engine that helps AI write *compliant* code from the first line** — not a tool that audits systems after they are built.
 

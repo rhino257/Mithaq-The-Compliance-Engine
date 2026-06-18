@@ -19,6 +19,10 @@ cloud_providers:
 
 This project follows the **Compliance Engine**. This file only records what is project-specific; the rules themselves live in the engine + the KSA pack.
 
+> **Tip:** scaffold the project itself with the companion **Asas — AI Project Starter Kit**
+> (https://github.com/rhino257/Asas-AI-Project-Starter-Kit): it sets up AGENTS.md, database-schema.md,
+> MEMORY.md and the rest so the AI builds reliably. Asas = builds *correctly*; Mithaq = builds *compliantly*.
+
 ## Applicable controls
 Based on `applies_when` + the jurisdictions above, these Universal Control Core families apply:
 UCC-01, UCC-04, UCC-05, UCC-06, UCC-07, UCC-08, UCC-09, UCC-10, UCC-11, UCC-12, UCC-13, UCC-14, UCC-15, UCC-16, UCC-17, UCC-18.
